@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "@fontsource/tajawal/400.css";
+@import "@fontsource/tajawal/500.css";
+@import "@fontsource/tajawal/800.css";
+
+@theme {
+  --font-sans: "Tajawal", sans-serif;
+  --color-navy: #16264a;
+  --color-red: #c2273a;
+  --color-mist: #eef3f6;
+  --color-line: #cfdae2;
+}
+
+@layer base {
+  body {
+    @apply bg-mist text-navy;
+  }
+  #root {
+    @apply flex min-h-screen flex-col;
+  }
+  main {
+    @apply flex-1;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-red;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-5;
+  }
+  .btn {
+    @apply inline-block cursor-pointer rounded-lg bg-red px-7 py-3 font-extrabold text-white transition-colors hover:bg-navy;
+  }
+  .field {
+    @apply mt-2 w-full rounded-lg border border-line bg-white px-4 py-3;
+  }
+}
+
+.pole {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-red) 0 20px,
+    white 20px 40px,
+    var(--color-navy) 40px 60px,
+    white 60px 80px
+  );
+  background-size: 113.137px 113.137px;
+  animation: pole 5s linear infinite;
+}
+
+@keyframes pole {
+  to {
+    background-position: 0 -113.137px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pole {
+    animation: none;
+  }
+}
